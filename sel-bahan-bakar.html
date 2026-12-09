@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sel Bahan Bakar Hidrogen: Reaksi Anoda dan Katoda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F6F8; --ink:#14323D; --muted:#4B6670; --line:#C9D8DE;
+  --h2:#1D6FD8; --h2-soft:#DCE9FB; --o2:#C8402F; --o2-soft:#FBE3DF;
+  --e:#E59A0B; --water:#1B9C93; --water-soft:#D3F0EC;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Source Sans 3",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 18px 56px}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.2;margin:0}
+h1{font-size:clamp(1.7rem,6vw,2.5rem);letter-spacing:-.02em}
+h2{font-size:1.3rem;margin:44px 0 14px}
+.lead{max-width:60ch;color:var(--muted);margin:10px 0 22px}
+figure{margin:0}
+.diagram{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:Sora,system-ui,sans-serif;fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:12px;color:var(--muted);font-size:.95rem}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+button{margin-left:auto;font:600 .95rem "Source Sans 3",system-ui,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:8px 14px;cursor:pointer}
+button:hover{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--e);outline-offset:2px}
+.reactions{display:grid;gap:14px;margin-top:22px}
+@media(min-width:700px){.reactions{grid-template-columns:1fr 1fr}.reactions .total{grid-column:1/-1}}
+.rx{background:#fff;border:1px solid var(--line);border-left:6px solid var(--line);border-radius:6px;padding:14px 16px}
+.rx.anode{border-left-color:var(--h2)}
+.rx.cathode{border-left-color:var(--o2)}
+.rx.total{border-left-color:var(--water)}
+.rx h3{font-size:1rem}
+.rx .tag{color:var(--muted);font-size:.95rem;margin:2px 0 8px}
+.eq{font-size:1.2rem;font-weight:600;overflow-x:auto;white-space:nowrap}
+.flow{margin:18px 0 0;padding-left:1.2em;max-width:62ch}
+.flow li{margin:6px 0}
+.adv{display:grid;gap:0;margin:0;padding:0;list-style:none}
+@media(min-width:700px){.adv{grid-template-columns:1fr 1fr;column-gap:32px}}
+.adv li{border-top:2px solid var(--ink);padding:12px 0 16px}
+.adv b{display:block;font-family:Sora,system-ui,sans-serif;font-size:1.02rem;margin-bottom:2px}
+.limits{background:var(--water-soft);border-radius:8px;padding:14px 18px;max-width:64ch;margin-top:8px}
+footer{margin-top:40px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+  <h1>Sel bahan bakar hidrogen</h1>
+  <p class="lead">Sel bahan bakar mengubah energi kimia hidrogen langsung menjadi listrik tanpa pembakaran. Hasil sampingnya hanya air dan panas. Contoh di bawah adalah tipe PEM (membran penukar proton).</p>
+
+  <figure>
+    <div class="diagram">
+      <svg id="fc" viewBox="0 0 760 400" role="img" aria-labelledby="fct fcd">
+        <title id="fct">Diagram sel bahan bakar PEM</title>
+        <desc id="fcd">Hidrogen masuk ke anoda dan terurai menjadi ion H plus dan elektron. Ion melewati membran ke katoda. Elektron mengalir lewat kabel luar ke beban lalu ke katoda. Di katoda oksigen, ion, dan elektron bergabung membentuk air.</desc>
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14323D"/></marker>
+        </defs>
+
+        <!-- kabel luar -->
+        <path d="M250,110 V50 H440 V110" fill="none" stroke="#14323D" stroke-width="3"/>
+        <circle cx="345" cy="50" r="17" fill="#fff" stroke="#E59A0B" stroke-width="3"/>
+        <path d="M338,57 L345,43 L352,57" fill="none" stroke="#E59A0B" stroke-width="2.5"/>
+        <text x="345" y="22" font-size="20" text-anchor="middle">Beban (lampu, motor)</text>
+
+        <!-- elektroda dan membran -->
+        <rect x="190" y="110" width="120" height="230" fill="#DCE9FB" stroke="#1D6FD8" stroke-width="3"/>
+        <rect x="310" y="110" width="70" height="230" fill="#D3F0EC" stroke="#1B9C93" stroke-width="3"/>
+        <rect x="380" y="110" width="120" height="230" fill="#FBE3DF" stroke="#C8402F" stroke-width="3"/>
+        <text x="250" y="150" font-size="24" font-weight="700" text-anchor="middle">Anoda</text>
+        <text x="250" y="178" font-size="22" text-anchor="middle">(−)</text>
+        <text x="250" y="320" font-size="18" text-anchor="middle">oksidasi</text>
+        <text x="440" y="150" font-size="24" font-weight="700" text-anchor="middle">Katoda</text>
+        <text x="440" y="178" font-size="22" text-anchor="middle">(+)</text>
+        <text x="440" y="320" font-size="18" text-anchor="middle">reduksi</text>
+        <text transform="translate(352,225) rotate(-90)" font-size="20" text-anchor="middle">Membran</text>
+
+        <!-- aliran gas -->
+        <path d="M20,250 H184" stroke="#14323D" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+        <text x="20" y="232" font-size="22">H₂ masuk</text>
+        <path d="M740,200 H506" stroke="#14323D" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+        <text x="740" y="182" font-size="22" text-anchor="end">O₂ masuk (udara)</text>
+        <path d="M506,290 H734" stroke="#14323D" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+        <text x="740" y="322" font-size="22" text-anchor="end">H₂O keluar</text>
+
+        <!-- elektron di kabel -->
+        <g fill="#E59A0B" stroke="#fff" stroke-width="1.5">
+          <circle r="8"><animateMotion dur="5s" begin="0s" repeatCount="indefinite" path="M250,110 V50 H440 V110"/></circle>
+          <circle r="8"><animateMotion dur="5s" begin="-1.25s" repeatCount="indefinite" path="M250,110 V50 H440 V110"/></circle>
+          <circle r="8"><animateMotion dur="5s" begin="-2.5s" repeatCount="indefinite" path="M250,110 V50 H440 V110"/></circle>
+          <circle r="8"><animateMotion dur="5s" begin="-3.75s" repeatCount="indefinite" path="M250,110 V50 H440 V110"/></circle>
+        </g>
+        <!-- ion H+ lewat membran -->
+        <g fill="#1D6FD8" stroke="#fff" stroke-width="1.5">
+          <circle r="9"><animateMotion dur="4s" begin="0s" repeatCount="indefinite" path="M235,215 H445"/></circle>
+          <circle r="9"><animateMotion dur="4s" begin="-1.3s" repeatCount="indefinite" path="M235,255 H445"/></circle>
+          <circle r="9"><animateMotion dur="4s" begin="-2.6s" repeatCount="indefinite" path="M235,295 H445"/></circle>
+        </g>
+      </svg>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--e)"></i>Elektron (e⁻), lewat kabel luar</span>
+      <span><i style="background:var(--h2)"></i>Ion H⁺, lewat membran</span>
+      <button id="toggle" type="button" aria-pressed="false">Jeda animasi</button>
+    </div>
+  </figure>
+
+  <section class="reactions" aria-label="Persamaan reaksi">
+    <div class="rx anode">
+      <h3>Anoda (kutub negatif)</h3>
+      <p class="tag">Oksidasi: hidrogen melepas elektron</p>
+      <div class="eq">H<sub>2</sub> → 2H<sup>+</sup> + 2e<sup>−</sup></div>
+    </div>
+    <div class="rx cathode">
+      <h3>Katoda (kutub positif)</h3>
+      <p class="tag">Reduksi: oksigen menerima elektron</p>
+      <div class="eq">½O<sub>2</sub> + 2H<sup>+</sup> + 2e<sup>−</sup> → H<sub>2</sub>O</div>
+    </div>
+    <div class="rx total">
+      <h3>Reaksi total</h3>
+      <p class="tag">Menghasilkan listrik, air, dan panas</p>
+      <div class="eq">H<sub>2</sub> + ½O<sub>2</sub> → H<sub>2</sub>O + listrik + panas</div>
+    </div>
+  </section>
+
+  <h2>Cara kerjanya</h2>
+  <ol class="flow">
+    <li>Gas hidrogen dialirkan ke anoda. Katalis platina memecahnya menjadi ion H⁺ dan elektron.</li>
+    <li>Membran hanya meloloskan ion H⁺ ke katoda. Elektron tidak bisa lewat.</li>
+    <li>Elektron terpaksa mengalir lewat kabel luar. Aliran inilah arus listrik yang menyalakan beban.</li>
+    <li>Di katoda, oksigen dari udara bertemu ion H⁺ dan elektron, lalu membentuk air.</li>
+  </ol>
+
+  <h2>Keunggulan</h2>
+  <ul class="adv">
+    <li><b>Efisiensi tinggi</b>Tidak terbatas siklus panas seperti mesin pembakaran. Efisiensi listrik umumnya sekitar 40–60%, dan lebih tinggi jika panas buangnya dimanfaatkan.</li>
+    <li><b>Tanpa emisi di tempat pakai</b>Hasil sampingnya air. Tidak ada CO₂, partikel, atau NOx dari sel itu sendiri.</li>
+    <li><b>Senyap</b>Hampir tidak ada bagian yang bergerak, jadi getaran dan bunyinya rendah.</li>
+    <li><b>Daya terus-menerus</b>Selama hidrogen dan oksigen dialirkan, listrik terus dihasilkan. Isi ulang tangki hanya beberapa menit, tidak perlu mengecas seperti baterai.</li>
+    <li><b>Modular</b>Sel dapat ditumpuk menjadi tumpukan (stack) untuk kebutuhan kecil seperti ponsel sampai besar seperti bus atau pembangkit cadangan.</li>
+    <li><b>Densitas energi per massa tinggi</b>Hidrogen menyimpan energi per kilogram jauh lebih banyak daripada baterai, cocok untuk kendaraan jarak jauh.</li>
+  </ul>
+
+  <h2>Keterbatasan</h2>
+  <div class="limits">
+    Katalis platina mahal, dan hidrogen perlu diproduksi, disimpan, dan didistribusikan dengan aman. Keunggulan nol emisi juga bergantung pada asal hidrogennya: hidrogen hijau dari elektrolisis energi terbarukan paling bersih.
+  </div>
+
+  <footer>Catatan: nilai efisiensi bersifat umum dan bervariasi menurut tipe sel dan kondisi operasi.</footer>
+</main>
+
+<script>
+(function(){
+  var svg=document.getElementById('fc'),btn=document.getElementById('toggle');
+  var paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function apply(){
+    if(paused){svg.pauseAnimations()}else{svg.unpauseAnimations()}
+    btn.textContent=paused?'Putar animasi':'Jeda animasi';
+    btn.setAttribute('aria-pressed',paused);
+  }
+  btn.addEventListener('click',function(){paused=!paused;apply()});
+  apply();
+})();
+</script>
+</body>
+</html>
